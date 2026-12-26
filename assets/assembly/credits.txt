@@ -1,0 +1,61 @@
+Source models for Mesh-to-Print. The animations show the input meshes and our modified, segmented assemblies. License "by" indicates Creative Commons Attribution (https://creativecommons.org/licenses/by/4.0/).
+
+WR04: Warrior bug from "Starship Troopers"
+Author: wtf_fox
+License: by
+Source: https://sketchfab.com/3d-models/952a70c52ba6478097826f46fb5225bb
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR08: 停歇活塞机构
+Author: trinityscsp
+License: by
+Source: https://sketchfab.com/3d-models/d52216c36ca94dee8dfafbec292ce87f
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR25: stirling-engine-parametric-modeling-004
+Author: artbyorganic
+License: by
+Source: https://sketchfab.com/3d-models/f1cf4cae2d334af8880942cd103a7405
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR30: Classic coffee grinder
+Author: hgasco
+License: by
+Source: https://sketchfab.com/3d-models/3e13972376b4401188c8cc0377b6f99d
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR31: Camera
+Author: watercat
+License: by
+Source: https://sketchfab.com/3d-models/3db3b0ffa48945e888eb83e3d8139018
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR43: Forklift Truck
+Author: kray3d
+License: by
+Source: https://sketchfab.com/3d-models/1567f5f71c1a40eebe487b1b8f570250
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR53: Walle
+Author: Fortis
+License: by
+Source: https://sketchfab.com/3d-models/6683d7f95d9b480d93f3d375b6e6c083
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR55: Gaming Chair [FREE DOWNLOAD]
+Author: Karldashian
+License: by
+Source: https://sketchfab.com/3d-models/bcb13eb7ef9e4c3c9499aacff6c79757
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR60: Unitree Go2 · 宇树机器狗
+Author: Unitree Robotics
+License: BSD-3-Clause
+Source: https://github.com/unitreerobotics/unitree_ros/tree/41dec58c7a3ccb3050243ef16ac2ca74b2b0f9ca/robots/go2_description/
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
+
+WR62: DJI Tello四旋翼无人机
+Author: Temoor
+License: by
+Source: https://sketchfab.com/3d-models/36365bad0ebd46428e6241676725dcec
+Derived geometry: Windows intelligent repair; coordinate conversion; topology component export. Not a print-ready certification.
