@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 215">
+<defs>
+ <g id="slice">
+  <path fill="currentColor" d="M0 0l72-26 72 26v25L72 51 0 25Z"/>
+  <path fill="#fff" opacity=".24" d="M0 0l72-26 72 26-72 26Z"/>
+  <path fill="#000" opacity=".15" d="M72 26l72-26v25L72 51Z"/>
+ </g>
+ <g id="stack"><use href="#slice" y="50" color="#3263a0"/><use href="#slice" y="25" color="#f2be3e"/><use href="#slice" color="#c94f43"/></g>
+ <path id="arrow" fill="none" stroke="#888" stroke-width="2" d="M0 0h60m-8-8 8 8-8 8"/>
+</defs>
+<use href="#stack" x="68" y="50"/>
+<use href="#arrow" x="262" y="88"/>
+<g transform="translate(378 27)">
+<use href="#slice" y="96" color="#3263a0"/><use href="#slice" y="48" color="#f2be3e"/><use href="#slice" color="#c94f43"/>
+</g>
+<use href="#arrow" x="578" y="88"/>
+<g transform="translate(688 50)">
+<use href="#stack"/><path d="M0 25l72 26 72-26M0 50l72 26 72-26" stroke="#fff" stroke-width="2" fill="none"/>
+</g>
+<g font-family="Arial,sans-serif" font-size="21" fill="#444" text-anchor="middle">
+<text x="140" y="208">Multicolor input</text><text x="450" y="208">Separate parts</text><text x="760" y="208">Reassembly</text>
+</g></svg>
