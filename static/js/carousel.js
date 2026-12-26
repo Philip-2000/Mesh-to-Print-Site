@@ -1,11 +1,31 @@
-;(()=>{
- const wheel=$('.wheel'), strip=$('.medallions'), toggle=$('#motion')
+function setupWheel(wheel){
+ const $=selector=>wheel.querySelector(selector)
+ const assembly=wheel.classList.contains('assembly')
+ const strip=$('.medallions'), toggle=$('figcaption button')
  const count=cases.length, wrap=n=>(n%count+count)%count
  const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  let first=0, playing=!reduced, visible=false, dragging=false, steps=0, frame=0, nextTime=0, revision=0
  let hover, lastPoint, busy=false
  const active=()=>[items[first],items[wrap(first+1)]]
+ // Wait for both front clips, then advance only after both have finished.
+ function runClips(){
+   if(!assembly)return
+   const clips=active().map(item=>item.clip)
+   if(!playing||!visible||document.hidden){
+     clips.forEach(v=>v.pause())
+     return
+   }
+   if(clips.every(v=>v.ended)){select(first+2);return}
+   if(clips.some(v=>v.readyState<3&&!v.ended))return
+   const token=revision
+   for(const clip of clips){
+     if(!clip.paused||clip.ended)continue
+     clip.play().catch(e=>{
+       if(revision===token&&e.name==='NotAllowedError'){playing=false;label();runClips()}
+     })
+   }
+ }
  function paint(item){
    const {ctx,bitmap,poster,range}=item
    const source=bitmap||poster
@@ -73,13 +93,26 @@
      el.classList.toggle('front',front)
      el.classList.toggle('side',pos===-1||pos===2)
      el.setAttribute('aria-hidden',!front)
-     range.disabled=!front
+     if(range)range.disabled=!front
      if(el.style.transition){el.getBoundingClientRect();el.style.transition=''}
      item.pos=pos
      thumb.setAttribute('aria-pressed',front)
+     if(assembly){
+       const {clip,url}=item
+       clip.pause()
+       if(front){
+         if(!clip.hasAttribute('src'))clip.src=url+'.mp4'
+         else clip.currentTime=0
+       }else if(clip.hasAttribute('src')){
+         clip.removeAttribute('src')
+         clip.load()
+       }
+       return
+     }
      if(item.bitmap){item.bitmap.close();item.bitmap=null}
      paint(item)
    })
+   if(assembly)runClips()
    // Animate the outgoing edge through the seam while its real button enters opposite.
    strip.querySelectorAll('.seam').forEach(node=>node.remove())
    if(!initial&&!reduced){
@@ -109,23 +142,33 @@
    else reset()
  }
  const items=cases.map(([code,name],i)=>{
-   const url='assets/carousel-hq/'+code
+   const url=(assembly?'assets/assembly/':'assets/carousel-hq/')+code
    const el=document.createElement('div')
    el.className='twin'
-   el.innerHTML='<div class="pair"><canvas width="544" height="510"></canvas><div class="divider"><span class="grab">'+icon('M9 7l-5 5 5 5 M15 7l5 5-5 5')+'</span></div><input type="range" min="0" max="100" value="50" aria-label="'+name+' digital model coverage"></div><strong>'+name+'</strong>'
+   if(assembly){
+     el.innerHTML='<div class="pair"><video muted playsinline preload="auto" poster="'+url+'.jpg" aria-label="'+name+' exploded view"></video></div><strong>'+name+'</strong>'
+   }else el.innerHTML='<div class="pair"><canvas width="544" height="510"></canvas><div class="divider"><span class="grab">'+icon('M9 7l-5 5 5 5 M15 7l5 5-5 5')+'</span></div><input type="range" min="0" max="100" value="50" aria-label="'+name+' digital model coverage"></div><strong>'+name+'</strong>'
    const thumb=document.createElement('button')
    thumb.innerHTML='<img alt="" src="'+url+'-thumb.jpg">'
    thumb.setAttribute('aria-label',name)
    thumb.title=name
-   const range=el.querySelector('input'), poster=new Image()
-   const item={el,thumb,poster,range,url,ctx:el.querySelector('canvas').getContext('2d')}
-   poster.onload=()=>paint(item)
-   poster.src=url+'.jpg?v=7'
-   range.oninput=()=>{
-     el.style.setProperty('--split',range.value+'%')
-     paint(item);reset()
+   const item={el,thumb,url}
+   if(assembly){
+     const clip=item.clip=el.querySelector('video')
+     clip.muted=true
+     clip.oncanplay=clip.onended=runClips
+     clip.onerror=()=>{if(clip.hasAttribute('src'))console.warn('Unable to load '+code)}
+   }else{
+     const range=el.querySelector('input'), poster=new Image()
+     Object.assign(item,{poster,range,ctx:el.querySelector('canvas').getContext('2d')})
+     poster.onload=()=>paint(item)
+     poster.src=url+'.jpg?v=7'
+     range.oninput=()=>{
+       el.style.setProperty('--split',range.value+'%')
+       paint(item);reset()
+     }
+     range.onpointerdown=()=>{dragging=true;reset()}
    }
-   range.onpointerdown=()=>{dragging=true;reset()}
    el.onclick=()=>{if(el.classList.contains('side'))choose(item)}
    thumb.onclick=()=>choose(item)
    thumb.onpointermove=e=>{
@@ -149,9 +192,11 @@
    toggle.innerHTML=icon(playing?'M9 6v12 M15 6v12':'M8 5l11 7-11 7Z')
    toggle.setAttribute('aria-label',playing?'Pause rotation':'Play rotation')
  }
- toggle.onclick=()=>{playing=!playing;reset();label()}
+ toggle.onclick=()=>{playing=!playing;reset();label();runClips()}
  label()
  select(0,true)
- new IntersectionObserver(([e])=>{visible=e.isIntersecting}).observe(wheel)
- requestAnimationFrame(tick)
-})()
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;runClips()}).observe(wheel)
+ if(assembly)document.addEventListener('visibilitychange',runClips)
+ else requestAnimationFrame(tick)
+}
+document.querySelectorAll('.wheel').forEach(setupWheel)
