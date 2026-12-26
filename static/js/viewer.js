@@ -57,7 +57,7 @@ function dispose(object){
 }
 export async function load(code,active){
   if(root){scene.remove(root);dispose(root);root=null;pieces=[];draw()}
-  const {scene:object}=await new GLTFLoader().loadAsync('assets/models/'+code+'.glb?v=5')
+  const {scene:object}=await new GLTFLoader().loadAsync('assets/models/'+code+'.glb?v=7')
   if(!active()){dispose(object);return}
   root=object
   const box=new THREE.Box3().setFromObject(root)

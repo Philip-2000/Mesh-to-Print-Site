@@ -11,7 +11,7 @@ window.softwareViewer = (() => {
     if(pending.has(code))return pending.get(code)
     const task=new Promise((resolve,reject)=>{
       const script=document.createElement('script')
-      script.src='assets/models/lite/'+code+'.js?v=5'
+      script.src='assets/models/lite/'+code+'.js?v=7'
       script.onload=()=>resolve(window.wrMeshes[code])
       script.onerror=()=>reject(Error('Missing lightweight mesh '+code))
       document.head.append(script)

@@ -8,14 +8,7 @@ for(const b of document.querySelectorAll('[data-pending]')){
   b.title = 'Link pending'
   b.onclick=()=> { $('#notice').textContent = b.dataset.pending+' link pending.' }
 }
-const teaser=$('.teaser video'), motion=$('#motion')
 let animate=!matchMedia('(prefers-reduced-motion: reduce)').matches
-function updateMotion(){
-  if (animate) teaser.play().catch(()=>{motion.textContent='Play'})
-  else teaser.pause()
-  motion.textContent=animate?'Pause':'Play'
-}
-motion.onclick=()=>{animate=teaser.paused;updateMotion()}
 const cases=[
  ['WR04','Battle Bug'],['WR08','Intermittent Piston'],['WR25','Stirling Engine'],
  ['WR30','Coffee Grinder'],['WR31','Camera'],['WR43','Forklift'],
@@ -68,7 +61,7 @@ async function load3D(code,rev){
     let timeout,expired=false
     try{
       const full=async()=>{
-        const viewer=await import('./viewer.js?v=5')
+        const viewer=await import('./viewer.js?v=7')
         if(!active()||expired)return
         viewer.mount()
         await viewer.load(code,()=>active()&&!expired)
@@ -114,11 +107,11 @@ async function show(){
     await load3D(code,rev)
   }else{
     $('#hint').textContent='Select a model above. Use the arrows beside the view number to inspect one angle at a time.'
-    const url='assets/videos/'+code+'.mp4'
+    const url='assets/videos/'+code+'.mp4?v=7'
     $('#download').href=url
     video.setAttribute('aria-label',name+' digital model and physical print')
     if(video.getAttribute('src')!==url){
-      video.poster=index?'':'assets/images/comparison.jpg'
+      video.poster=index?'':'assets/images/comparison.jpg?v=7'
       video.src=url
       video.playbackRate=+speed.value
       $('#number').value='01 / 49'
@@ -133,7 +126,7 @@ function choose(i){
 }
 cases.forEach(([code,name],i)=>{
   const b=document.createElement('button'), img=new Image()
-  img.src='assets/images/'+code+'.jpg'
+  img.src='assets/images/'+code+'.jpg?v=7'
   img.alt=''
   b.title=name
   b.setAttribute('aria-label',code+' '+name)
@@ -148,15 +141,9 @@ $('#inspect').onclick=()=>{interactive=true;show()}
 show()
 const observer=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
-    if(target===teaser){
-      if(isIntersecting)updateMotion()
-      else teaser.pause()
-    }else{
       visible=isIntersecting
       if(!visible)video.pause()
       else if(!interactive && resume)start()
-    }
   }
 })
-observer.observe(teaser)
 observer.observe($('#interactive'))

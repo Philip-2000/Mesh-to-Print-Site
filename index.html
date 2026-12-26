@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mesh-to-Print | Research Project</title>
 <meta name="description" content="Compare ten digital assemblies with their physical 3D prints from matching viewpoints. Explore each assembly in 3D.">
-<link rel="icon" href="assets/images/WR43.jpg">
-<link rel="stylesheet" href="static/css/index.css?v=6">
-<script defer src="static/js/software.js?v=5"></script>
-<script defer src="static/js/index.js?v=5"></script>
+<link rel="icon" href="assets/images/WR43.jpg?v=7">
+<link rel="stylesheet" href="static/css/index.css?v=7">
+<script defer src="static/js/software.js?v=7"></script>
+<script defer src="static/js/index.js?v=7"></script>
+<link rel="stylesheet" href="static/css/carousel.css?v=7">
+<script defer src="static/js/carousel.js?v=7"></script>
 </head>
 <body id="top">
 <nav aria-label="Sections">
@@ -35,9 +37,14 @@
 <hr>
 <p class="lead">Compare <strong>digital assemblies</strong> with their <strong>3D-printed counterparts</strong> from matching viewpoints.</p>
 </header>
-<figure class="teaser">
-<video autoplay muted loop playsinline poster="assets/images/teaser.jpg?v=6" src="assets/videos/teaser.mp4?v=6" aria-label="Ten rotating models in five rows. Each pair shows a digital model on the left and its physical print on the right."></video>
-<figcaption>Each pair shows the digital model (left) and its physical print (right). <button id="motion">Pause</button></figcaption>
+<figure class="wheel" aria-label="Digital twins and physical prints" aria-roledescription="carousel">
+<div class="runway">
+<div class="slides"></div>
+<button class="turn back" aria-label="Previous pair"></button>
+<button class="turn ahead" aria-label="Next pair"></button>
+</div>
+<div class="medallions" aria-label="Choose a model"></div>
+<figcaption><button id="motion" aria-label="Pause rotation"></button><span>Drag the divider to compare the digital model (left) with the print (right).</span></figcaption>
 </figure>
 <section id="abstract">
 <h2>Abstract</h2>
@@ -48,7 +55,7 @@
 <h2>Interactive Results</h2>
 <div class="tabs"><button id="compare" aria-pressed="true">Video comparison</button><button id="inspect" aria-pressed="false">Interactive 3D</button></div>
 <div id="film">
-<video muted playsinline loop controls preload="none" poster="assets/images/comparison.jpg" aria-label="Selected comparison video"></video>
+<video muted playsinline loop controls preload="none" poster="assets/images/comparison.jpg?v=7" aria-label="Selected comparison video"></video>
 <div class="tools"><button id="back" aria-label="Previous view">‹</button><output id="number">01 / 49</output><button id="forward" aria-label="Next view">›</button>
 <label>Speed <select id="speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option></select></label>
 <a id="download" download>MP4 ↓</a></div>
@@ -79,7 +86,7 @@
 <section id="experiments">
 <h2>Experimental Results</h2>
 <h3>Viewpoint comparison</h3>
-<figure><img loading="lazy" width="1920" height="960" src="assets/images/views.jpg" alt="Four matched views of the forklift, with rendered views above and photographs below."><figcaption>WR43 · Forklift. Four views sampled at quarter turns from the same sequence.</figcaption></figure>
+<figure><img loading="lazy" width="1920" height="960" src="assets/images/views.jpg?v=7" alt="Four matched views of the forklift, with rendered views above and photographs below."><figcaption>WR43 · Forklift. Four views sampled at quarter turns from the same sequence.</figcaption></figure>
 <p>Each 4.9-second comparison includes 48 angles followed by a return to the starting view. The left half shows the rendered assembly and the right half shows the print. The images document appearance and part placement. They do not measure joint motion or dimensional accuracy.</p>
 <p class="todo">[Add quantitative results, evaluation metrics, baselines and ablations.]</p>
 <h3>Color-based decomposition</h3>
