@@ -42,7 +42,7 @@ function setupWheel(wheel){
  async function load(item){
    if(!item.data){
      const get=async ext=>{
-       const r=await fetch(item.url+ext+'?v=7')
+       const r=await fetch(item.url+ext+item.version)
        if(!r.ok)throw Error(r.statusText)
        return ext.endsWith('.json')?r.json():r.arrayBuffer()
      }
@@ -168,7 +168,7 @@ function setupWheel(wheel){
    thumb.innerHTML='<img alt="" src="'+(motion?'assets/carousel-hq/'+code:url)+'-thumb.jpg">'
    thumb.setAttribute('aria-label',name)
    thumb.title=name
-   const item={el,thumb,url,single}
+   const item={el,thumb,url,single,version:motion&&code==='WR08'?'?v=10':'?v=7'}
    if(assembly){
      const clip=item.clip=el.querySelector('video')
      clip.muted=true
@@ -178,7 +178,7 @@ function setupWheel(wheel){
      const range=el.querySelector('input'), poster=new Image()
      Object.assign(item,{poster,range,ctx:el.querySelector('canvas').getContext('2d')})
      poster.onload=()=>paint(item)
-     poster.src=url+'.jpg?v=7'
+     poster.src=url+'.jpg'+item.version
      if(range)range.oninput=()=>{
        el.style.setProperty('--split',range.value+'%')
        paint(item);reset()
