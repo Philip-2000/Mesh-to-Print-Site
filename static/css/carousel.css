@@ -45,3 +45,10 @@
 .assembly .pair video{width:100%;height:100%;object-fit:contain}
 .twin-heading{font-size:clamp(24px,3vw,30px);margin:50px auto 22px}
 @media(max-width:700px){.twin-heading{margin:32px auto 16px}}
+.motion .pair{aspect-ratio:4/3}
+.motion .slides{height:calc(25.5cqw + 42px)}
+.motion .turn{top:12.75cqw}
+@media(max-width:700px){
+ .motion .slides{height:calc(30cqw + 35px)}
+ .motion .turn{top:15cqw}
+}

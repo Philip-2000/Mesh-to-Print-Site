@@ -8,25 +8,32 @@
 <link rel="icon" href="assets/images/WR43.jpg?v=7">
 <link rel="stylesheet" href="static/css/index.css?v=7">
 <script defer src="static/js/software.js?v=7"></script>
-<script defer src="static/js/index.js?v=7"></script>
-<link rel="stylesheet" href="static/css/carousel.css?v=8">
-<script defer src="static/js/carousel.js?v=8"></script>
+<script defer src="static/js/index.js?v=9"></script>
+<link rel="stylesheet" href="static/css/carousel.css?v=9">
+<script defer src="static/js/carousel.js?v=9"></script>
 </head>
 <body id="top">
+<!--
 <nav aria-label="Sections">
 <a href="#top" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M2 11 12 2l10 9-2 2-1-1v9h-5v-6h-4v6H5v-9l-1 1z"/></svg></a>
 <details><summary>Project Menu</summary>
 <div><a href="#abstract">Abstract</a><a href="#interactive">Interactive Results</a><a href="#color-parts">Color-Based Decomposition</a><a href="#method">Method Overview</a><a href="#experiments">Experimental Results</a><a href="#applications">Applications</a><a href="#bibtex">BibTeX</a></div>
 </details>
 </nav>
+-->
 <main>
+<!--
 <header>
+-->
 <!-- TODO: Confirm the working title, author order, affiliations and profile URLs. -->
+<!--
 <h1>Mesh-to-Print: From 3D Meshes to<br class="desktop"> Articulated Physical Models</h1>
 <div class="authors"><a href="#affiliations">[First Author]</a><sup>1</sup>, <a href="#affiliations">[Second Author]</a><sup>1,2</sup>, <a href="#affiliations">[Third Author]</a><sup>2</sup></div>
 <div id="affiliations"><span><sup>1</sup>[Institution One]</span> <span><sup>2</sup>[Institution Two]</span></div>
 <p class="venue">Working title &nbsp;·&nbsp; [Venue and year]</p>
+-->
 <!-- TODO: Replace unavailable buttons with anchors containing the final URLs. -->
+<!--
 <div class="links">
 <button data-pending="Paper"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 2h11l5 5v15H4zm10 2v5h5zM7 12v2h10v-2zm0 4v2h7v-2z"/></svg>Paper</button>
 <button data-pending="Code"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-3.5 21.43c.55.1.75-.24.75-.53v-2.1c-3.06.66-3.7-1.3-3.7-1.3-.5-1.29-1.23-1.63-1.23-1.63-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.19 3.2.9.1-.71.38-1.19.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.19 1.13-2.96-.12-.28-.5-1.4.1-2.92 0 0 .92-.3 3.02 1.13a10.4 10.4 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.22 2.64.1 2.92a4.3 4.3 0 0 1 1.13 2.96c0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.01.75 2.04v3.1c0 .29.2.64.76.53A11 11 0 0 0 12 1"/></svg>Code</button>
@@ -37,6 +44,8 @@
 <hr>
 <p class="lead">From a <strong>single mesh</strong> to a <strong>printable assembly</strong>.</p>
 </header>
+-->
+<h1 class="twin-heading">From Mesh to Assembly</h1>
 <figure class="wheel assembly" aria-label="From input meshes to printable parts" aria-roledescription="carousel">
 <div class="runway">
 <div class="slides"></div>
@@ -56,11 +65,23 @@
 <div class="medallions" aria-label="Choose a model"></div>
 <figcaption><button id="motion" aria-label="Pause rotation"></button><span>Drag the divider to compare the digital model (left) with the print (right).</span></figcaption>
 </figure>
+<h2 class="twin-heading" id="motion-results">Joint Motion</h2>
+<figure class="wheel motion" aria-label="Joint motion and physical demonstrations" aria-roledescription="carousel">
+<div class="runway">
+<div class="slides"></div>
+<button class="turn back" aria-label="Previous pair"></button>
+<button class="turn ahead" aria-label="Next pair"></button>
+</div>
+<div class="medallions" aria-label="Choose a model"></div>
+<figcaption><button id="joint-play" aria-label="Pause rotation"></button><span>Drag to compare estimated joint motion with footage of the print. Battle Bug and Go2 move between three photographed poses.</span></figcaption>
+</figure>
+<!--
 <section id="abstract">
 <h2>Abstract</h2>
 <p>How closely does a printed assembly match its digital model? We present ten paired examples, each photographed from 48 viewpoints. A virtual camera follows the same sequence around the digital assembly so that the two views can be compared side by side.</p>
 <p class="todo">[Abstract draft. Add the research contribution, method and main findings.]</p>
 </section>
+-->
 <section id="interactive">
 <h2>Interactive Results</h2>
 <div class="tabs"><button id="compare" aria-pressed="true">Video comparison</button><button id="inspect" aria-pressed="false">Interactive 3D</button></div>
@@ -78,10 +99,13 @@
 <div class="strip"><button aria-label="Previous model" id="prev">‹</button><div id="choices"></div><button aria-label="Next model" id="next">›</button></div>
 <p class="hint" id="hint"></p>
 </section>
+<!--
 <section id="color-parts">
 <h2>Color-Based Part Decomposition</h2>
 <p>How can a multicolored surface be divided into parts that can be printed separately and fitted back together? This section will compare the original color boundaries with the seams on the assembled print.</p>
+-->
 <!-- TODO: Replace the schematic with the selected color-decomposition case. -->
+<!--
 <figure class="color-example">
 <img src="assets/images/color-schematic.svg" width="900" height="215" alt="Schematic of a three-color object, its separated layers and their reassembly.">
 <figcaption>Illustration only. [Replace with a multicolor input, separated parts and a photograph of the reassembled print.]</figcaption>
@@ -90,7 +114,9 @@
 <section id="method">
 <h2>Method Overview</h2>
 <p class="todo">[Method figure and caption. Show the input mesh, part decomposition, joint design, print preparation and assembled result.]</p>
+-->
 <!-- TODO: Insert <figure><img src="assets/images/method.png" alt="..."><figcaption>...</figcaption></figure> -->
+<!--
 <p class="todo">[Describe joint design and fabrication constraints. Explain how surface colors define part boundaries and how the parts connect.]</p>
 </section>
 <section id="experiments">
@@ -116,7 +142,8 @@
   year      = {[Year]}
 }</code></pre>
 </section>
-</main>
+
+--></main>
 <footer>Page design adapted from <a href="https://yanxinhao.github.io/Projects/X-Part/">X-Part</a>, <a href="https://vast-ai-research.github.io/HoloPart/">HoloPart</a> and <a href="https://nerfies.github.io/">Nerfies</a>.<br>
 The adapted page layout is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="assets/assembly/credits.txt">Model credits</a>. Interactive viewer built with <a href="https://threejs.org/">Three.js</a>.</footer>
 </body></html>

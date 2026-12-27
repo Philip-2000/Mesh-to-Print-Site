@@ -1,9 +1,9 @@
 const $ = s => document.querySelector(s)
 const menu = $('details')
-document.addEventListener('click', e => {
+if(menu) document.addEventListener('click', e => {
   if (!e.target.closest('summary')) menu.open = false
 })
-document.addEventListener('keydown', e => { if(e.key==='Escape') menu.open=false })
+if(menu) document.addEventListener('keydown', e => { if(e.key==='Escape') menu.open=false })
 for(const b of document.querySelectorAll('[data-pending]')){
   b.title = 'Link pending'
   b.onclick=()=> { $('#notice').textContent = b.dataset.pending+' link pending.' }
